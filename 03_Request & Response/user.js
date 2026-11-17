@@ -31,18 +31,20 @@ const server = http.createServer((req, res) => {
     res.write("<body><h1> Check Out our Products</h1></body>");
     res.write("</html>");
     return res.end();
-  } else {
-    res.setHeader("Content-Type", "text/html");
-    res.write("<html>");
-    res.write("<head><title>Complete Coding</title></head>");
-    res.write("<body><h1> There is no updated product</h1></body>");
-    res.write("</html>");
-    return res.end();
+  } 
+  // else  {
+    // res.setHeader("Content-Type", "text/html");
+    // res.write("<html>");
+    // res.write("<head><title>Complete Coding</title></head>");
+    // res.write("<body><h1> There is no updated product</h1></body>");
+    // res.write("</html>");
+    // return res.end();
 
-  }else if(req.url.toLowerCase() === '/submit-details' && req.method == 'POST'){
+  // }
+  else if(req.url.toLowerCase() === '/submit-details' && req.method == 'POST'){
 fs.write
 }
-  // process.exit(); // Stops event loop
+  // process.0exit(); // Stops event loop
 });
 
 const PORT = 3001;
