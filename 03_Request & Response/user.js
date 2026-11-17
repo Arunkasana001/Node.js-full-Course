@@ -38,8 +38,10 @@ const server = http.createServer((req, res) => {
     res.write("<body><h1> There is no updated product</h1></body>");
     res.write("</html>");
     return res.end();
-  }
 
+  }else if(req.url.toLowerCase() === '/submit-details' && req.method == 'POST'){
+fs.write
+}
   // process.exit(); // Stops event loop
 });
 
