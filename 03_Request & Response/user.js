@@ -49,6 +49,13 @@ const server = http.createServer((req, res) => {
     fs.writeFileSync("user.txt", "Arun Kasana");
     res.statusCode = 302;
   }
+  res.setHeader("Content-Type", "text-html");
+  res.write("<html>");
+  res.write("<head><title> Complete Coding</title></head>");
+  res.write("<body><h1>Like / Share /Subscribe </h1></body>");
+  res.write("</html>");
+  res.end();
+  res.setHeader('Location' , '/');
   // process.0exit(); // Stops event loop
 });
 
