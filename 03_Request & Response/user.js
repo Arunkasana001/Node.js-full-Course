@@ -1,5 +1,6 @@
 // const { log } = require("console");
 const http = require("http");
+const fs = require("fs");
 
 const server = http.createServer((req, res) => {
   console.log(req.url, req.method, req.headers);
@@ -19,7 +20,7 @@ const server = http.createServer((req, res) => {
     res.write(
       '<input  type="radio" id="female"  name="gender" value="female" />',
     );
-    res.write('<br><input type="submit" value="Submit"/>')
+    res.write('<br><input type="submit" value="Submit"/>');
     res.write("</form>");
     res.write("</body>");
     res.write("</html>");
@@ -31,20 +32,23 @@ const server = http.createServer((req, res) => {
     res.write("<body><h1> Check Out our Products</h1></body>");
     res.write("</html>");
     return res.end();
-  } 
+  }
   // else  {
-    // res.setHeader("Content-Type", "text/html");
-    // res.write("<html>");
-    // res.write("<head><title>Complete Coding</title></head>");
-    // res.write("<body><h1> There is no updated product</h1></body>");
-    // res.write("</html>");
-    // return res.end();
+  // res.setHeader("Content-Type", "text/html");
+  // res.write("<html>");
+  // res.write("<head><title>Complete Coding</title></head>");
+  // res.write("<body><h1> There is no updated product</h1></body>");
+  // res.write("</html>");
+  // return res.end();
 
   // }
-  else if(req.url.toLowerCase() === '/submit-details' && req.method == 'POST'){
-fs.writeFileYnc('user.txt', 'Prashant Jain');
-res.write('')
-}
+  else if (
+    req.url.toLowerCase() === "/submit-details" &&
+    req.method == "POST"
+  ) {
+    fs.writeFileSync("user.txt", "Arun Kasana");
+    res.statusCode = 302;
+  }
   // process.0exit(); // Stops event loop
 });
 
