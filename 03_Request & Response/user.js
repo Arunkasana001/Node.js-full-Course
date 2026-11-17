@@ -42,7 +42,8 @@ const server = http.createServer((req, res) => {
 
   // }
   else if(req.url.toLowerCase() === '/submit-details' && req.method == 'POST'){
-fs.write
+fs.writeFileYnc('user.txt', 'Prashant Jain');
+res.write('')
 }
   // process.0exit(); // Stops event loop
 });
