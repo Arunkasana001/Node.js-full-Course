@@ -1,8 +1,8 @@
 // const { log } = require("console");
-const http = require("http");
+
 const fs = require("fs");
 
-const server = http.createServer((req, res) => {
+const userRequestHandler = (req, res) => {
   console.log(req.url, req.method);
 
   if (req.url === "/") {
@@ -25,35 +25,29 @@ const server = http.createServer((req, res) => {
     res.write("</body>");
     res.write("</html>");
     return res.end();
-
-  } 
-  // else if (req.url === "/products") {
-  //   res.setHeader("Content-Type", "text/html");
-  //   res.write("<html>");
-  //   res.write("<head><title>Complete Coding</title></head>");
-  //   res.write("<body><h1> Check Out our Products</h1></body>");
-  //   res.write("</html>");
-  //   return res.end();
-  // }
-  // else  {
-  // res.setHeader("Content-Type", "text/html");
-  // res.write("<html>");
-  // res.write("<head><title>Complete Coding</title></head>");
-  // res.write("<body><h1> There is no updated product</h1></body>");
-  // res.write("</html>");
-  // return res.end();
-
-  // }
-  else if (
+  } else if (
     req.url.toLowerCase() === "/submit-details" &&
     req.method == "POST"
   ) {
+    const body = [];
     req.on("data", (chunk) => {
       console.log(chunk);
+      body.push(chunk);
+    });
+    req.on("end", () => {
+      const fullBody = Buffer.concat(body).toString();
+      console.log(fullBody);
+      const params = new URLSearchParams(fullBody);
+      // const bodyObject = {};
+      // for (const [key, val] of params.entries()) {
+      //   bodyObject[key] = val;
+      // }
+      const bodyObject = Object.fromEntries(params);
+      console.log(bodyObject);
+      fs.writeFileSync("user-deatils.txt", JSON.stringify(bodyObject));
     });
   }
   {
-    fs.writeFileSync("user-deatils.txt", "Arun Kasana");
     res.statusCode = 302;
     res.setHeader("Location", "/");
     // return res.end();
@@ -64,12 +58,7 @@ const server = http.createServer((req, res) => {
   res.write("<body><h1>Details Submited </h1></body>");
   res.write("</html>");
   res.end();
-  // res.setHeader("Location", "/");
-  // process.0exit(); // Stops event loop
-});
+};
 
-const PORT = 3001;
 
-server.listen(PORT, () => {
-  console.log(`Server running on address http://localhost:${PORT}`);
-});
+module.exports = userRequestHandler;
