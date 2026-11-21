@@ -34,7 +34,7 @@ const requestHandler = (req, res) => {
     req.url.toLowerCase() === "/calculator-result" &&
     req.method === "POST"
   ) {
-   return sumRequestHandler(req, res);
+   return (req, res);
   }
 
   res.setHeader("Content-Type", "text/html");
