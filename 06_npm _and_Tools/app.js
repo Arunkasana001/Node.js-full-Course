@@ -1,7 +1,8 @@
 const http = require("http");
-const requestHandle = require("./user");
 
-const server = http.createServer(requestHandle);
+const server = http.createServer((req, res) => {
+  console.log(req);
+});
 
 const PORT = 3001;
 
