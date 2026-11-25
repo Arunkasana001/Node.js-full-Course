@@ -1,7 +1,9 @@
 const http = require("http");
+const testingSyntax = require("./syntax");
 
 const server = http.createServer((req, res) => {
-  console.log(req);
+  console.log(req.url, req.method);
+  testingSyntax();
 });
 
 const PORT = 3001;
