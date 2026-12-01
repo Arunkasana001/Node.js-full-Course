@@ -16,7 +16,7 @@ const logical = () => {
   // }
 
 //   let num = "10";
-//   console.log(num + 5); //Expected result: 15, but  prints: 105
+  // console.log(num + 5); //Expected result: 15, but  prints: 105
 // };
 }
 module.exports = logical;
