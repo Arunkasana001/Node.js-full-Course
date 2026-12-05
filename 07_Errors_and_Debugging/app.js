@@ -5,6 +5,7 @@ const logical = require("./logical");
 
 const requestHandle = require("./user");
 
+const server = http.createServer(requestHandle);
 // const server = http.createServer((req, res) => {
 //   console.log(req.url, req.method);
 //   // testingSyntax();
